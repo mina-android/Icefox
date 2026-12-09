@@ -80,7 +80,7 @@ jobs:
             echo "::error::Missing signing secrets (KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD)."
             exit 1
           fi
-          echo "$KEYSTORE_BASE64" | base64 --decode > release.jks
+          printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n ' | base64 --decode > release.jks
           cat <<EOF > key.properties
           storeFile=${GITHUB_WORKSPACE}/release.jks
           storePassword=${KEYSTORE_PASSWORD}
