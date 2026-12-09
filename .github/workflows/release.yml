@@ -56,6 +56,13 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Create Python venv with glean_parser
+        shell: bash
+        run: |
+          python -m venv venv
+          venv/bin/pip install --upgrade pip
+          venv/bin/pip install "glean_parser~=20.1"
+
       - name: Install Android SDK components & accept licenses
         shell: bash
         run: |
