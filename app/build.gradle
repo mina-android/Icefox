@@ -29,6 +29,12 @@ apply from: 'benchmark.gradle'
 
 def isAppBundle = gradle.startParameter.taskNames.any { it.toLowerCase().contains("bundle") }
 
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('key.properties')
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
 android {
     project.maybeConfigForJetpackBenchmark(it)
     if (project.hasProperty("testBuildType")) {
@@ -47,8 +53,8 @@ android {
         applicationId "com.ma.icefox"
         minSdk config.minSdkVersion
         targetSdk config.targetSdkVersion
-        versionCode 2
-        versionName "1.0.1"
+        versionCode 3
+        versionName "1.1.0"
         vectorDrawables.useSupportLibrary = true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments clearPackageData: 'true'
@@ -99,6 +105,17 @@ android {
         if (gradle.hasProperty("localProperties.debuggable") ||
             gradle.mozconfig.substs.MOZ_ANDROID_DEBUGGABLE) {
             debuggable true
+        }
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePropertiesFile.exists()) {
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+                storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
+                storePassword keystoreProperties['storePassword']
+            }
         }
     }
 
@@ -175,7 +192,12 @@ android {
             matchingFallbacks = ['debug']
         }
         forkRelease releaseTemplate >> {
-            signingConfig = signingConfigs.debug
+            def relSigning = signingConfigs.findByName('release')
+            if (relSigning?.storeFile != null) {
+                signingConfig = relSigning
+            } else if (project.hasProperty('allow-debug-signing')) {
+                signingConfig = signingConfigs.debug
+            }
             buildConfigField "boolean", "USE_RELEASE_VERSIONING", "true"
             def deepLinkSchemeValue = "icefox"
             buildConfigField "String", "DEEP_LINK_SCHEME", "\"$deepLinkSchemeValue\""
@@ -195,6 +217,15 @@ android {
             signingConfig = signingConfigs.debug
             debuggable false
             buildConfigField "boolean", "IS_BENCHMARK_BUILD", "true"
+        }
+    }
+
+    gradle.taskGraph.whenReady { taskGraph ->
+        def relSigning = signingConfigs.findByName('release')
+        if (taskGraph.allTasks.any { it.name.toLowerCase().contains("forkrelease") } &&
+            relSigning?.storeFile == null &&
+            !project.hasProperty('allow-debug-signing')) {
+            throw new GradleException("Release build cannot be signed: key.properties is missing or storeFile is not configured. Pass -Pallow-debug-signing to use debug signing.")
         }
     }
 
@@ -320,7 +351,9 @@ androidComponents {
             // The Google Play Store does not allow multiple APKs for the same app that all have the
             // same version code. Therefore we need to have different version codes for our ARM and x86
             // builds.
-            def versionName = "1.0.1"
+            def versionName = project.hasProperty("icefoxVersionName")
+                ? project.property("icefoxVersionName").toString()
+                : "1.1.0"
             project.logger.debug("versionName override: $versionName")
 
             variant.outputs.each { output ->

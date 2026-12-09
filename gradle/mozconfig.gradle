@@ -9,7 +9,16 @@ def json = slurper.parse(new File("${projectRootDir}/mozconfig.json"))
 gradle.ext.mozconfig = json
 gradle.ext.mozconfig.substs.MOZ_APP_VERSION = file("${projectRootDir}/version.txt").getText('utf-8').replaceAll("\n", "")
 gradle.ext.mozconfig.substs.MOZ_ANDROID_FAT_AAR_ARCHITECTURES = true
-gradle.ext.mozconfig.substs.MOZ_UPDATE_CHANNEL = 'release'
+def localProps = new Properties()
+def localPropsFile = new File("${projectRootDir}/local.properties")
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { localProps.load(it) }
+}
+def configuredChannel = gradle.startParameter.projectProperties.get("geckoChannel")
+    ?: localProps.getProperty("geckoChannel")
+    ?: "release"
+
+gradle.ext.mozconfig.substs.MOZ_UPDATE_CHANNEL = configuredChannel
 gradle.ext.mozconfig.substs.ALLOW_INSECURE_GRADLE_REPOSITORIES = true
 gradle.ext.mozconfig.substs.ANDROID_BUILD_TOOLS_VERSION = "36.0.0" // build/moz.configure/android-sdk.configure#L140
 gradle.ext.mozconfig.substs.NIMBUS_FML = "${projectRootDir}/dist/host/bin/nimbus-fml"

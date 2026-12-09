@@ -690,4 +690,9 @@
     <string name="pref_key_webcompat_reporter_enhancements" translatable="false">pref_key_webcompat_reporter_enhancements</string>
 
     <string name="pref_key_deleted_report_site_domains_datastore" translatable="false">pref_key_deleted_report_site_domains_datastore</string>
+
+    <!-- In-App Auto-Updater -->
+    <string name="pref_key_auto_update_checks" translatable="false">pref_key_auto_update_checks</string>
+    <string name="pref_key_last_update_check_timestamp" translatable="false">pref_key_last_update_check_timestamp</string>
+    <string name="pref_key_skipped_update_version" translatable="false">pref_key_skipped_update_version</string>
 </resources>

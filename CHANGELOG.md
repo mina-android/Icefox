@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.1.0] - 2026-12-09
+
+### Added
+- **In-App Auto-Updater (`org.mozilla.fenix.updater`)**:
+  - Added silent, 24-hour rate-limited background update checks on launch (`HomeActivity.onResume`) via the GitHub Releases API (`mina-android/Icefox`), controlled by a new **Automatic update checks** toggle in Settings (enabled by default).
+  - Added a manual **Check for updates** entry in **Settings → About Icefox**.
+  - Added a Material update dialog displaying version, APK size, release notes, and **Update** / **Later** / **Skip this version** actions.
+  - Added ABI-matched APK download (`arm64-v8a`, `armeabi-v7a`, `x86_64`) into `cacheDir/updates/`, **SHA-256** verification against `SHA256SUMS.txt`, and Android package installer handoff via `FileProvider`.
+- **GitHub Actions CI/CD Workflows**:
+  - Added `.github/workflows/release.yml` (triggered on `v*` tags and `workflow_dispatch`) to build signed `forkRelease` split APKs, generate `SHA256SUMS.txt`, extract changelog notes, and publish GitHub Releases.
+  - Added `.github/workflows/geckoview-update-check.yml` (weekly Monday schedule + `workflow_dispatch`) to poll `maven.mozilla.org` for newer stable `geckoview-omni` releases and open a PR updating `version.txt` and `buildid.h`.
+- **Configurable GeckoView Channel**:
+  - Updated `gradle/mozconfig.gradle` to support `-PgeckoChannel=release|beta|nightly` or `local.properties` `geckoChannel=...` (defaulting to `release`).
+
+### Changed
+- **GeckoView 162.0 Upgrade**:
+  - Upgraded `geckoview-omni` from `158.0.20261021001945` (`158.0.2`) to **`162.0.20261204170453`** (`162.0`) in `version.txt` and `buildid.h`.
+  - Patched `GeckoIPProtectionDelegate.kt` in `android-components/components/browser/engine-gecko` to remove the dropped `SERVICE_STATE_OPTED_OUT` constant in GeckoView 162.
+  - Retained `ApplicationServices` (`158.0.1`) and `Glean` (`70.2.0`) for binary compatibility with vendored `android-components`.
+- **Version Bump**:
+  - Bumped application `versionName` to `1.1.0` and `versionCode` to `3` in `app/build.gradle`.
+
+---
+
 ## [1.0.1] - 2026-10-29
 
 ### Changed

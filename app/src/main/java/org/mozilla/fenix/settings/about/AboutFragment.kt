@@ -37,6 +37,7 @@ import org.mozilla.fenix.settings.about.AboutItemType.PRIVACY_NOTICE
 import org.mozilla.fenix.settings.about.AboutItemType.RIGHTS
 import org.mozilla.fenix.settings.about.AboutItemType.SUPPORT
 import org.mozilla.fenix.settings.about.AboutItemType.WHATS_NEW
+import org.mozilla.fenix.updater.UpdateManager
 import org.mozilla.fenix.utils.Settings
 import org.mozilla.fenix.whatsnew.WhatsNew
 import org.mozilla.geckoview.BuildConfig as GeckoViewBuildConfig
@@ -199,6 +200,10 @@ class AboutFragment(private val toastHandler: ToastHandler = DefaultToastHandler
 
         return listOf(
             AboutPageItem(
+                AboutItem.CheckForUpdates,
+                getString(R.string.about_check_for_updates),
+            ),
+            AboutPageItem(
                 AboutItem.ExternalLink(
                     DEVELOPER,
                     "https://portfolio.minaashraf285.workers.dev/",
@@ -301,6 +306,9 @@ class AboutFragment(private val toastHandler: ToastHandler = DefaultToastHandler
             is AboutItem.Crashes -> {
                 val navController = findNavController()
                 navController.navigate(R.id.action_aboutFragment_to_crashListFragment)
+            }
+            is AboutItem.CheckForUpdates -> {
+                UpdateManager.checkForUpdatesManually(requireActivity())
             }
         }
     }

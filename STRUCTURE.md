@@ -58,7 +58,7 @@ flowchart TD
 - **`GeckoProvider`**: Singleton orchestrator that configures and boots the `GeckoRuntime`. In Icefox, `GeckoProvider` is strictly decoupled from cloud authentication and synchronization:
   - `runtime.autocompleteStorageDelegate` is assigned `null`, permanently disallowing GeckoView from capturing, remembering, or filling website passwords, credit cards, or address forms.
   - Tracking protection, WebExtension collections, and custom add-on loading are configured with strict offline privacy defaults.
-- **GeckoView Omni**: Compiled against GeckoView omni binary (`158.0.2`), retaining full multi-process web standards, modern WebAssembly, CSS Grid/Flexbox, and hardware video acceleration.
+- **GeckoView Omni**: Compiled against GeckoView omni binary (`162.0.20261204170453`, channel configurable via `-PgeckoChannel`), retaining full multi-process web standards, modern WebAssembly, CSS Grid/Flexbox, and hardware video acceleration.
 
 ### 2.2 Privacy & Zero-Trace Layer (`org.mozilla.fenix.components`)
 - **`AccountAndLoginPurge`**: Executes immediately upon `FenixApplication.onCreate()` to verify system hygiene:
@@ -76,6 +76,11 @@ flowchart TD
 ### 2.4 State & Middleware Pipeline (`org.mozilla.fenix.search`, `org.mozilla.fenix.components.search`)
 - **`ApplicationSearchMiddleware`**: Registers shortcuts for quick filtering. Bookmarks search shortcut (`BOOKMARKS_SEARCH_ENGINE_ID`) is completely removed from the shortcut engine list, leaving exclusively Open Tabs and History.
 - **`BrowserToolbarSearchMiddleware`**: Manages URL bar actions. Voice search / speech recognition microphone actions are permanently disabled (`shouldShowVoiceSearch: Boolean get() = false`).
+
+### 2.5 In-App Auto-Updater (`org.mozilla.fenix.updater`)
+- **`UpdateChecker`**: Queries `https://api.github.com/repos/mina-android/Icefox/releases/latest` on `Dispatchers.IO`, compares semantic versions via `UpdateVersionComparator`, selects the device's matching ABI APK (`arm64-v8a`, `armeabi-v7a`, `x86_64`), and locates `SHA256SUMS.txt`.
+- **`ApkDownloader`**: Downloads the APK into `cacheDir/updates/`, verifies its SHA-256 digest against `SHA256SUMS.txt`, checks `canRequestPackageInstalls()`, and launches the Android package installer via `FileProvider`.
+- **`UpdateManager`**: Coordinates 24-hour rate-limited startup checks (`HomeActivity.onResume`, controlled by `Settings.autoUpdateChecksEnabled`), manual checks from `AboutFragment`, and Material update/progress dialogs.
 
 ---
 
@@ -95,6 +100,7 @@ IceRaven/
 │   │   │   │   ├── search/                # Search middlewares and toolbar actions
 │   │   │   │   ├── settings/              # AboutFragment, Customization, SearchEngineFragment
 │   │   │   │   ├── tabstray/              # 2-Page TabsTray layout (Normal & Private)
+│   │   │   │   ├── updater/               # In-app GitHub Releases updater + SHA-256 verification
 │   │   │   │   └── utils/                 # Settings.kt (centralized feature flags)
 │   │   │   ├── res/                       # XML layouts, preferences, strings, icons
 │   │   │   └── AndroidManifest.xml        # Application package: com.ma.icefox

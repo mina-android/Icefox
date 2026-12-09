@@ -186,6 +186,13 @@
         android:title="@string/preferences_category_about"
         app:iconSpaceReserved="false"
         android:layout="@layout/preference_category_no_icon_style">
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="@string/pref_key_auto_update_checks"
+            android:title="@string/preferences_auto_update_checks"
+            android:summary="@string/preferences_auto_update_checks_summary"
+            android:defaultValue="true"
+            app:iconSpaceReserved="false" />
+
         <androidx.preference.Preference
             android:key="@string/pref_key_about"
             app:iconSpaceReserved="false"

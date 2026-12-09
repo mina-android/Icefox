@@ -3522,4 +3522,25 @@ class Settings(
             key = appContext.getPreferenceKey(R.string.pref_key_enable_pdf_tools),
             default = { FxNimbus.features.pdfViewer.value().androidUiTools },
         )
+
+    /** Indicates whether automatic GitHub Releases update checks are enabled. */
+    var autoUpdateChecksEnabled by
+        booleanPreference(
+            key = appContext.getPreferenceKey(R.string.pref_key_auto_update_checks),
+            default = true,
+        )
+
+    /** Timestamp (epoch millis) of the last completed update check. */
+    var lastUpdateCheckTimestamp by
+        longPreference(
+            key = appContext.getPreferenceKey(R.string.pref_key_last_update_check_timestamp),
+            default = 0L,
+        )
+
+    /** Version name explicitly skipped by the user in the update dialog. */
+    var skippedUpdateVersion by
+        stringPreference(
+            key = appContext.getPreferenceKey(R.string.pref_key_skipped_update_version),
+            default = "",
+        )
 }

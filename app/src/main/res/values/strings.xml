@@ -108,6 +108,29 @@
     <string name="about_developer" translatable="false">Mina Android</string>
     <string name="about_source_code" translatable="false">Source code</string>
     <string name="about_other_projects" translatable="false">Other projects by Mina Android</string>
+    <string name="about_check_for_updates" translatable="false">Check for updates</string>
+
+    <!-- In-App Auto-Updater -->
+    <string name="preferences_auto_update_checks" translatable="false">Automatic update checks</string>
+    <string name="preferences_auto_update_checks_summary" translatable="false">Periodically check GitHub Releases for new Icefox versions</string>
+    <string name="updater_checking_for_updates" translatable="false">Checking for updates…</string>
+    <string name="updater_up_to_date" translatable="false">Icefox is up to date</string>
+    <string name="updater_check_failed" translatable="false">Update check failed: %1$s</string>
+    <string name="updater_dialog_title" translatable="false">Icefox v%1$s available</string>
+    <string name="updater_dialog_message" translatable="false">Version %1$s is ready to install.</string>
+    <string name="updater_dialog_message_with_size" translatable="false">Version %1$s (%2$s) is ready to install.</string>
+    <string name="updater_no_release_notes" translatable="false">No release notes provided.</string>
+    <string name="updater_action_update" translatable="false">Update</string>
+    <string name="updater_action_later" translatable="false">Later</string>
+    <string name="updater_action_skip" translatable="false">Skip this version</string>
+    <string name="updater_downloading_title" translatable="false">Downloading Icefox v%1$s</string>
+    <string name="updater_downloading_starting" translatable="false">Preparing download…</string>
+    <string name="updater_downloading_progress" translatable="false">%1$d%% (%2$s / %3$s)</string>
+    <string name="updater_checksum_mismatch" translatable="false">Update aborted: SHA-256 checksum verification failed</string>
+    <string name="updater_download_failed" translatable="false">Download failed: %1$s</string>
+    <string name="updater_permission_title" translatable="false">Install permission required</string>
+    <string name="updater_permission_message" translatable="false">Allow Icefox to install unknown apps in system settings to complete the update.</string>
+    <string name="updater_permission_open_settings" translatable="false">Open settings</string>
 
     <!-- Private Browsing -->
     <string name="private_browsing_common_myths">

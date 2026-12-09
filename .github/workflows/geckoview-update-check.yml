@@ -1,0 +1,92 @@
+name: Check GeckoView Updates
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  check-geckoview:
+    name: Check Mozilla Maven for Latest GeckoView
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Query Mozilla Maven for latest stable geckoview-omni
+        id: check
+        shell: python
+        run: |
+          import os
+          import re
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          url = "https://maven.mozilla.org/maven2/org/mozilla/geckoview/geckoview-omni/maven-metadata.xml"
+          with urllib.request.urlopen(url, timeout=30) as resp:
+              xml_data = resp.read()
+
+          root = ET.fromstring(xml_data)
+          versions = [
+              v.text.strip()
+              for v in root.findall("./versioning/versions/version")
+              if v.text and re.fullmatch(r"\d+\.\d+\.\d{14}", v.text.strip())
+          ]
+
+          def sort_key(ver: str):
+              major, minor, buildid = ver.split(".")
+              return (int(major), int(minor), buildid)
+
+          latest = max(versions, key=sort_key)
+          latest_major, latest_minor, latest_buildid = latest.split(".")
+          latest_app_ver = f"{latest_major}.{latest_minor}"
+
+          with open("version.txt", "r", encoding="utf-8") as f:
+              cur_app_ver = f.read().strip()
+
+          with open("buildid.h", "r", encoding="utf-8") as f:
+              m = re.search(r"MOZ_BUILDID\s+(\d+)", f.read())
+              cur_buildid = m.group(1) if m else ""
+
+          cur_major, cur_minor = [int(x) for x in (cur_app_ver.split(".") + ["0"])[:2]]
+          is_newer = (int(latest_major), int(latest_minor), latest_buildid) > (cur_major, cur_minor, cur_buildid)
+
+          gh_out = os.environ["GITHUB_OUTPUT"]
+          with open(gh_out, "a", encoding="utf-8") as out:
+              out.write(f"updated={'true' if is_newer else 'false'}\n")
+              out.write(f"latest_full={latest}\n")
+              out.write(f"latest_version={latest_app_ver}\n")
+              out.write(f"latest_buildid={latest_buildid}\n")
+              out.write(f"current_version={cur_app_ver}.{cur_buildid}\n")
+
+          if is_newer:
+              with open("version.txt", "w", encoding="utf-8") as f:
+                  f.write(latest_app_ver)
+              with open("buildid.h", "w", encoding="utf-8") as f:
+                  f.write(f"#define MOZ_BUILDID  {latest_buildid}")
+
+      - name: Create Pull Request for GeckoView Update
+        if: steps.check.outputs.updated == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: chore/geckoview-update
+          delete-branch: true
+          commit-message: "chore: bump GeckoView to ${{ steps.check.outputs.latest_full }}"
+          title: "chore: update GeckoView to ${{ steps.check.outputs.latest_full }}"
+          body: |
+            Automated weekly check detected a newer stable `geckoview-omni` release on `maven.mozilla.org`.
+
+            - **Previous**: `${{ steps.check.outputs.current_version }}`
+            - **Latest**: `${{ steps.check.outputs.latest_full }}`
+            - **Updated files**: `version.txt`, `buildid.h`
+
+            Please verify compilation and run unit tests before merging.
+          labels: |
+            dependencies
+            geckoview

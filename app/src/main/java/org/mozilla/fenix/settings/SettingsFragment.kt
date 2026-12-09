@@ -521,6 +521,16 @@ class SettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFragment 
             isVisible = false
         }
 
+        findPreference<androidx.preference.SwitchPreferenceCompat>(
+            getPreferenceKey(R.string.pref_key_auto_update_checks),
+        )?.apply {
+            isChecked = settings.autoUpdateChecksEnabled
+            setOnPreferenceChangeListener { _, newValue ->
+                settings.autoUpdateChecksEnabled = newValue == true
+                true
+            }
+        }
+
         val preferenceStartProfiler = findPreference<Preference>(getPreferenceKey(R.string.pref_key_start_profiler))
 
         with(settings) {
