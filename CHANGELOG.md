@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.1.1] - 2026-12-10
+
+### Fixed
+- **Startup Crash / Splash Screen Hang**:
+  - Fixed native startup crash (`RustBuffer length exceeds capacity` UniFFI ABI mismatch and `libart.so` `SIGSEGV` on Android 17) by aligning `geckoview-omni` (`161.0.20261130185826`), `ApplicationServices` (`161.0`), and `Glean` (`71.0.0`), and patching unused FxA/Autofill/Nimbus references (`AccountStorage.kt`, `FirefoxAccount.kt`, `FxaAccountManager.kt`, `WorkManagerSyncManager.kt`, `AutofillCrypto.kt`, `Types.kt`, `AutofillCreditCardsAddressesStorage.kt`, `NimbusSetup.kt`).
+- **Release Signing & Upgrade Note**:
+  - Bumped to `1.1.1` (`versionCode 4`). Note: `v1.0.1` was signed with the Android Debug key, whereas `v1.1.0+` is signed with the Icefox release key (`icefox.jks`), so upgrading from `v1.0.1` requires a one-time uninstall before installing `v1.1.1`.
+- **CI `glean_parser` Alignment**:
+  - Updated `.github/workflows/release.yml` to install `glean_parser~=22.0` for Glean `71.0.0`.
+
+---
+
 ## [1.1.0] - 2026-12-09
 
 ### Added

@@ -53,8 +53,8 @@ android {
         applicationId "com.ma.icefox"
         minSdk config.minSdkVersion
         targetSdk config.targetSdkVersion
-        versionCode 3
-        versionName "1.1.0"
+        versionCode 4
+        versionName "1.1.1"
         vectorDrawables.useSupportLibrary = true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments clearPackageData: 'true'
@@ -353,7 +353,7 @@ androidComponents {
             // builds.
             def versionName = project.hasProperty("icefoxVersionName")
                 ? project.property("icefoxVersionName").toString()
-                : "1.1.0"
+                : "1.1.1"
             project.logger.debug("versionName override: $versionName")
 
             variant.outputs.each { output ->

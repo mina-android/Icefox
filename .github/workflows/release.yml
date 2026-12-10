@@ -61,7 +61,7 @@ jobs:
         run: |
           python -m venv venv
           venv/bin/pip install --upgrade pip
-          venv/bin/pip install "glean_parser~=20.1"
+          venv/bin/pip install "glean_parser~=22.0"
 
       - name: Install Android SDK components & accept licenses
         shell: bash

@@ -4,7 +4,7 @@
 
 # Icefox
 
-[![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?style=flat&logo=android&logoColor=white)](https://developer.android.com) [![Framework](https://img.shields.io/badge/Framework-Kotlin%20%2F%20GeckoView-7F52FF?style=flat&logo=kotlin&logoColor=white)](https://kotlinlang.org) [![Release](https://img.shields.io/badge/Release-v1.1.0-blue?style=flat)](https://github.com/mina-android/Icefox/releases) [![License](https://img.shields.io/badge/License-MPL--2.0-black?style=flat)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?style=flat&logo=android&logoColor=white)](https://developer.android.com) [![Framework](https://img.shields.io/badge/Framework-Kotlin%20%2F%20GeckoView-7F52FF?style=flat&logo=kotlin&logoColor=white)](https://kotlinlang.org) [![Release](https://img.shields.io/badge/Release-v1.1.1-blue?style=flat)](https://github.com/mina-android/Icefox/releases) [![License](https://img.shields.io/badge/License-MPL--2.0-black?style=flat)](LICENSE)
 
 <p align="center">
   Icefox is an offline-first Android web browser forked from Iceraven Browser (Mozilla Fenix and GeckoView). All account systems, cloud synchronization, internal password and autofill storage, bookmarks, generative AI controls, and auxiliary cloud services are permanently excised.
@@ -33,7 +33,7 @@
 
 - **Data Ownership and Privacy**: All browsing state remains localized to the Android application sandbox (`/data/data/com.ma.icefox/`). On cold startup, `AccountAndLoginPurge.purgeLegacyData(...)` deletes any lingering SQLite databases (`logins.db`, `autofill.db`, `remote_tabs.db`, `pocket.db`, `bookmarks.db`), token files, and obsolete SharedPreferences.
 - **Offline Reliability**: The browser operates without requiring any Mozilla account or cloud endpoint, using local GeckoView profile storage and Mozilla's unidirectional Redux state store (`mozilla.components.lib.state.Store`) for tab and session state.
-- **Engine and UI Stack**: Built on Mozilla GeckoView (`162.0`, anchored in `version.txt` and `buildid.h`) with Jetpack Compose Material 3, AndroidX Fragments, and Navigation components, including AMOLED dark theme support and Material You monochrome launcher icons.
+- **Engine and UI Stack**: Built on Mozilla GeckoView (`161.0`, anchored in `version.txt` and `buildid.h`) with Jetpack Compose Material 3, AndroidX Fragments, and Navigation components, including AMOLED dark theme support and Material You monochrome launcher icons.
 - **In-App Auto-Updater**: Checks GitHub Releases (`mina-android/Icefox`) every 24 hours on launch (toggleable in Settings) or manually from **About Icefox**, verifies APK downloads against `SHA256SUMS.txt`, and hands off to the Android package installer.
 
 ---
@@ -46,13 +46,15 @@ Screenshots are not yet included in this repository. UI previews for the homepag
 
 ## Downloads
 
-Pre-built standalone APKs for **v1.1.0** are published under [GitHub Releases](https://github.com/mina-android/Icefox/releases).
+Pre-built standalone APKs for **v1.1.1** are published under [GitHub Releases](https://github.com/mina-android/Icefox/releases).
+
+> **Upgrading from v1.0.1?** `v1.0.1` was signed with the Android Debug key, whereas `v1.1.0+` releases are signed with the Icefox release key. Uninstall `v1.0.1` once before installing `v1.1.1`; all future updates will install in place via the in-app updater.
 
 | Platform | Architecture | Package Type | Download Link | Checksum (SHA-256) |
 | :--- | :--- | :--- | :--- | :--- |
-| **Android** | arm64-v8a | Package `.apk` | [Download (v1.1.0)](https://github.com/mina-android/Icefox/releases/download/v1.1.0/Icefox-v1.1.0-arm64-v8a.apk) | `SHA256SUMS.txt` on Releases |
-| **Android** | armeabi-v7a | Package `.apk` | [Download (v1.1.0)](https://github.com/mina-android/Icefox/releases/download/v1.1.0/Icefox-v1.1.0-armeabi-v7a.apk) | `SHA256SUMS.txt` on Releases |
-| **Android** | x86_64 | Package `.apk` | [Download (v1.1.0)](https://github.com/mina-android/Icefox/releases/download/v1.1.0/Icefox-v1.1.0-x86_64.apk) | `SHA256SUMS.txt` on Releases |
+| **Android** | arm64-v8a | Package `.apk` | [Download (v1.1.1)](https://github.com/mina-android/Icefox/releases/download/v1.1.1/Icefox-v1.1.1-arm64-v8a.apk) | `SHA256SUMS.txt` on Releases |
+| **Android** | armeabi-v7a | Package `.apk` | [Download (v1.1.1)](https://github.com/mina-android/Icefox/releases/download/v1.1.1/Icefox-v1.1.1-armeabi-v7a.apk) | `SHA256SUMS.txt` on Releases |
+| **Android** | x86_64 | Package `.apk` | [Download (v1.1.1)](https://github.com/mina-android/Icefox/releases/download/v1.1.1/Icefox-v1.1.1-x86_64.apk) | `SHA256SUMS.txt` on Releases |
 
 ---
 
@@ -79,12 +81,12 @@ git clone --recursive https://github.com/mina-android/Icefox.git
 cd Icefox
 
 # Optionally check out a release tag
-git checkout tags/v1.1.0 -b release-build
+git checkout tags/v1.1.1 -b release-build
 ```
 
 ### 3. Dependency Installation
 
-Configure `ANDROID_HOME` and verify Gradle wrapper resolution (Gradle downloads Maven and GeckoView `162.0` dependencies automatically on first run; pass `-PgeckoChannel=release|beta|nightly` to override the channel):
+Configure `ANDROID_HOME` and verify Gradle wrapper resolution (Gradle downloads Maven and GeckoView `161.0` dependencies automatically on first run; pass `-PgeckoChannel=release|beta|nightly` to override the channel):
 
 ```powershell
 # PowerShell example on Windows

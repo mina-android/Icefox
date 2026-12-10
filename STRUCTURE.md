@@ -58,7 +58,7 @@ flowchart TD
 - **`GeckoProvider`**: Singleton orchestrator that configures and boots the `GeckoRuntime`. In Icefox, `GeckoProvider` is strictly decoupled from cloud authentication and synchronization:
   - `runtime.autocompleteStorageDelegate` is assigned `null`, permanently disallowing GeckoView from capturing, remembering, or filling website passwords, credit cards, or address forms.
   - Tracking protection, WebExtension collections, and custom add-on loading are configured with strict offline privacy defaults.
-- **GeckoView Omni**: Compiled against GeckoView omni binary (`162.0.20261204170453`, channel configurable via `-PgeckoChannel`), retaining full multi-process web standards, modern WebAssembly, CSS Grid/Flexbox, and hardware video acceleration.
+- **GeckoView Omni**: Compiled against GeckoView omni binary (`161.0.20261130185826`, channel configurable via `-PgeckoChannel`), paired with `ApplicationServices 161.0` and `Glean 71.0.0`, retaining full multi-process web standards, modern WebAssembly, CSS Grid/Flexbox, and hardware video acceleration.
 
 ### 2.2 Privacy & Zero-Trace Layer (`org.mozilla.fenix.components`)
 - **`AccountAndLoginPurge`**: Executes immediately upon `FenixApplication.onCreate()` to verify system hygiene:
