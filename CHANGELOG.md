@@ -48,7 +48,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - **README, License & GitHub Releases**: Added Mozilla Public License 2.0 (`LICENSE`, matching upstream Firefox / Iceraven Browser), updated `README.md` to adopt `README_TEMPLATE.md` (`style=flat` badges, pinned Developer/Donate badge bars, MPL-2.0 license section, FAQs removed), and aligned GitHub release notes (`v1.0.0`–`v1.0.1`) with the `IT-Box` release note format.
 
-### 🎨 Icon Polish & Universal Asset Refresh
+### Icon Polish & Universal Asset Refresh
 - **Generous Safe-Zone Homescreen Adaptive Icon**:
   - Scaled adaptive icon foreground artwork (`ic_launcher_foreground.png`) and Android 12+ `<monochrome>` layer (`ic_launcher_monochrome.png`) to **50%** canvas scale, providing ~4.2dp of breathing clearance around the fox ear tips and tail, eliminating edge clipping on all circular, squircle, and OEM launcher masks.
 - **Normal & Standalone Launcher Icon Margins**:
@@ -78,7 +78,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 This initial release establishes **Icefox**, an offline-first, unencumbered fork of Iceraven Browser built on Mozilla GeckoView `158.0.2` and Android Components.
 
-#### 🛡️ Zero-Account & Zero-Sync Architecture
+#### Zero-Account & Zero-Sync Architecture
 - **Mozilla Account (FxA) Excision**:
   - Completely excised `FxaAccountManager`, Mozilla Account login, signup, authentication flows, and QR constellation / device pairing.
   - Stripped "Sync and save data", "Send tab to device", and account preferences from main menus, navigation graphs, and share sheets.
@@ -88,14 +88,14 @@ This initial release establishes **Icefox**, an offline-first, unencumbered fork
   - Fixed the Tabs Tray to a clean 2-page or 3-page layout (Normal Tabs, Private Tabs, and optional Tab Groups).
   - Permanently removed the `SyncedTabs` page, cloud tab sync indicators, and empty-state sync cards.
 
-#### 🔒 Zero-Password & Zero-Autofill Storage
+#### Zero-Password & Zero-Autofill Storage
 - **GeckoView Autocomplete Storage Nullified**:
   - Hardened `GeckoRuntime.autocompleteStorageDelegate` to strictly remain `null`.
   - Suppressed all engine-level prompts to save credentials, website logins, credit cards, and postal addresses.
 - **Password Manager Excised**:
   - Disabled `feature-logins`, saved logins preferences, and exception lists. Credential management is delegated to external OS-level autofill providers (e.g. Bitwarden, KeePassDX).
 
-#### 📑 Zero-Bookmarks & Zero-AI Hygiene
+#### Zero-Bookmarks & Zero-AI Hygiene
 - **Bookmarks Purged**:
   - Permanently removed bookmark creation buttons, bookmark star toolbar icons, bookmark folders, import/export tools, and settings.
   - Stripped `bookmarksStorage.warmUp()` from application boot.
@@ -104,7 +104,7 @@ This initial release establishes **Icefox**, an offline-first, unencumbered fork
   - Permanently disabled and stripped AI page summaries ("shake to summarize"), AI preference toggles, and generative telemetry.
   - Preserved standard offline page translation.
 
-#### 🎨 Interface Polish & Branding
+#### Interface Polish & Branding
 - **Icefox Identity & Versioning**:
   - Rebranded application name to **Icefox** across all system manifests, shortcuts, strings, and settings.
   - Updated application ID to `com.ma.icefox` and URL schemes to `icefox://` and `icefox-debug://`.
@@ -128,10 +128,10 @@ This initial release establishes **Icefox**, an offline-first, unencumbered fork
   - Removed homepage news / Pocket stories entry button (`showStoriesButton = false`) and no-op'd "Discover More" screen navigation.
   - Excised the voice typing / search microphone button from both the search toolbar and display toolbar (`shouldShowVoiceSearch = false`).
 
-#### 🧹 Cold-Start Zero-Trace Hygiene
+#### Cold-Start Zero-Trace Hygiene
 - **`AccountAndLoginPurge`**:
   - Introduced startup hygiene task running during cold application boot to actively detect and shred obsolete SQLite database files: `logins.db`, `autofill.db`, `remote_tabs.db`, `pocket.db`, and `bookmarks.db`.
   - Purged legacy FxA sync tokens and obsolete SharedPreferences keys.
 
-#### 🔧 Repository & Build Configuration
+#### Repository & Build Configuration
 - Added all AI instruction documents (`AGENTS.md`, `AI_INSTRUCTIONS.md`, `CLAUDE.md`, `GEMINI.md`, implementation plans) and `.gitignore` itself to `.gitignore`, keeping internal assistant files local and untracked.
